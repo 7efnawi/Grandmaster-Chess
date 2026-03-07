@@ -1,5 +1,6 @@
 import pygame as p
 import ChessEngine, ChessAI
+import os
 
 
 p.init()  # Initialize pygame
@@ -22,21 +23,24 @@ def load_images():
     """Initialize a global dictionary of images"""
     pieces = ['bR', 'bN', 'bB', 'bQ', 'bK', 'bB', 'bN', 'bR', 'bP',
               'wR', 'wN', 'wB', 'wQ', 'wK', 'wB', 'wN', 'wR', 'wP']
+    base_dir = os.path.dirname(os.path.abspath(__file__))
     for piece in pieces:
-        images[piece] = p.transform.smoothscale(p.image.load(f'images/{piece}.png'), (sq_size, sq_size))
+        img_path = os.path.join(base_dir, f'images/{piece}.png')
+        images[piece] = p.transform.smoothscale(p.image.load(img_path), (sq_size, sq_size))
 
 
 def load_sounds():
     """Load all necessary audio files into a global dictionary"""
-    sounds['capture'] = p.mixer.Sound('sounds/capture.mp3')
-    sounds['castle'] = p.mixer.Sound('sounds/castle.mp3')
-    sounds['game-end'] = p.mixer.Sound('sounds/game-end.mp3')
-    sounds['game-start'] = p.mixer.Sound('sounds/game-start.mp3')
-    sounds['illegal'] = p.mixer.Sound('sounds/illegal.mp3')
-    sounds['move-check'] = p.mixer.Sound('sounds/move-check.mp3')
-    sounds['move-self'] = p.mixer.Sound('sounds/move-self.mp3')
-    sounds['premove'] = p.mixer.Sound('sounds/premove.mp3')
-    sounds['promote'] = p.mixer.Sound('sounds/promote.mp3')
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    sounds['capture'] = p.mixer.Sound(os.path.join(base_dir, 'sounds/capture.mp3'))
+    sounds['castle'] = p.mixer.Sound(os.path.join(base_dir, 'sounds/castle.mp3'))
+    sounds['game-end'] = p.mixer.Sound(os.path.join(base_dir, 'sounds/game-end.mp3'))
+    sounds['game-start'] = p.mixer.Sound(os.path.join(base_dir, 'sounds/game-start.mp3'))
+    sounds['illegal'] = p.mixer.Sound(os.path.join(base_dir, 'sounds/illegal.mp3'))
+    sounds['move-check'] = p.mixer.Sound(os.path.join(base_dir, 'sounds/move-check.mp3'))
+    sounds['move-self'] = p.mixer.Sound(os.path.join(base_dir, 'sounds/move-self.mp3'))
+    sounds['premove'] = p.mixer.Sound(os.path.join(base_dir, 'sounds/premove.mp3'))
+    sounds['promote'] = p.mixer.Sound(os.path.join(base_dir, 'sounds/promote.mp3'))
 
 
 def main_menu(screen):

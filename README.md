@@ -3,6 +3,13 @@
 ## ♟️ Overview
 A fully-featured, Python-based Chess Game built with Pygame. It features a custom chess engine for move generation and validation, a built-in Negamax AI with Alpha-Beta pruning, and full integration with the world-class **Stockfish** engine.
 
+## 📸 Screenshots
+<div align="center">
+  <img src="Chess/Screenshots/Screenshot 2026-03-07 111857.png" alt="Screenshot 1" width="30%">
+  <img src="Chess/Screenshots/Screenshot 2026-03-07 111944.png" alt="Screenshot 2" width="30%">
+  <img src="Chess/Screenshots/Screenshot 2026-03-07 112151.png" alt="Screenshot 3" width="30%">
+</div>
+
 ## ✨ Key Features
 * **Advanced Gameplay:** Full support for castling, en passant, and pawn promotion.
 * **Professional UI/UX:** Drag-and-drop piece movement, valid move highlighting, and a sleek centered Main Menu.
